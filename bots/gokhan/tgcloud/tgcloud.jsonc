@@ -1,0 +1,9 @@
+// The project config has only two blocks: "static" and "schedules". Gökhan has no Mini App, so only "schedules".
+{
+  "$schema": "../../../node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Always UTC.
+  "schedules": {
+    "digest": { "task": "digest", "cron": "0 6 * * *" },
+    "cleanup": { "task": "cleanup", "cron": "15 3 * * *" }
+  }
+}

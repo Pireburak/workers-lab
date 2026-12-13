@@ -1,0 +1,24 @@
+{
+  "id": "WRK-08",
+  "slug": "gokhan",
+  "name": "Gökhan",
+  "course": "BGT207",
+  "author": {
+    "name": "Burak Özdemir",
+    "github": "Pireburak"
+  },
+  "summary": "A fake sysadmin for your edge: a WAF-as-code rule set, decoy paths that hand out traceable honeytokens, spike alerts and a daily Telegram digest.",
+  "platforms": ["workers", "tgcloud"],
+  "features": ["d1", "queues", "cron", "schedule", "callbacks"],
+  "commands": ["status", "rules", "test", "subscribe", "unsubscribe", "token"],
+  "dataStored": [
+    "workers D1 gokhan_subscriptions (chat_id, created_at) - cleared by /unsubscribe and /forget",
+    "workers D1 gokhan_tokens (sha256 of a honeytoken, label, issuer id, times) - issuer rows cleared by /forget, deleted after 90 days",
+    "workers D1 gokhan_hits (time, decoy path, rule, 16-hex daily visitor hash, country, 60-char user agent) - no IP, deleted after 14 days",
+    "workers D1 gokhan_buckets (hour, hit count) - deleted after 3 days",
+    "tgcloud db gokhan_subscribers (chat_id, created_at) - cleared by /unsubscribe and /forget",
+    "tgcloud db honey_hits (user_id, chat_id, command, time) - at most 3 rows a day per command, cleared by /forget, deleted after 14 days",
+    "tgcloud cache honey:<user>:<command> (counter, 1 day) and rl:<user> (1 minute); kv admin:ids (set by the owner)"
+  ],
+  "notes": "Needs two BotFather bots (one per platform). The decoys serve nothing real; every secret in them is a honeytoken."
+}
