@@ -1,0 +1,10 @@
+{
+  "id": "WRK-05",
+  "name": "Mevlit Kaan Öztürk",
+  "github": "kkaanozturk",
+  "course": "BGT207",
+  "slug": "ct-ip-reputation-monitor",
+  "note": "BGT207 WRK-05: Attack Surface CT Subdomain & IP Reputation Monitor for allow-listed root domains with KV/D1 diffing and quota-enforced IPv4/IPv6 reputation lookups on Workers and tgcloud.",
+  "status": "reserved",
+  "date": "2026-12-13"
+}
