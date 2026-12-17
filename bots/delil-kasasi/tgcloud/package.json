@@ -1,0 +1,12 @@
+{
+  "name": "@workers-lab/delil-kasasi-tgcloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "tgcloud login",
+    "push": "tgcloud push",
+    "migrate": "tgcloud migrate",
+    "status": "tgcloud status",
+    "diff": "tgcloud diff"
+  }
+}

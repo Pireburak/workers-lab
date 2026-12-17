@@ -1,0 +1,23 @@
+{
+  "id": "WPT-08",
+  "slug": "delil-kasasi",
+  "name": "Delil Kasası",
+  "course": "MYO062",
+  "author": {
+    "name": "Burak Özdemir",
+    "github": "Pireburak"
+  },
+  "summary": "Scope-gated pentest evidence vault: SHA-256 integrity re-checks, two-step custody transfers, time-limited reviewer links and a hash-chained custody log.",
+  "platforms": ["workers", "tgcloud"],
+  "features": ["r2", "d1", "endpoints", "callbacks", "cron", "schedule"],
+  "commands": ["scope", "add", "list", "verify", "audit", "transfer", "share", "grant", "view"],
+  "dataStored": [
+    "workers R2 ev/<id>: evidence bytes (or D1 dk_evidence.blob up to 512 KB without a bucket) - deleted after 90 days or by the uploader's /forget",
+    "workers D1 dk_evidence (id, target, file name, size, sha256, uploader and custodian Telegram ids, times)",
+    "workers D1 dk_audit (append-only, hash-chained: time, actor pseudonym or 16-hex reviewer IP hash, action, detail) - deleted with its item",
+    "workers D1 dk_actors (Telegram id to pseudonym) - deleted by /forget; dk_transfers (ids, status, expiry); dk_scope (authorised targets)",
+    "tgcloud db dk_evidence (Telegram file_id, name, size, target, declared sha256, uploader, custodian), dk_audit, dk_actors, dk_transfers, dk_grants, dk_scope - same retention and /forget",
+    "tgcloud cache rl:<user> (rate limit, 1 minute); kv admin:ids (set by the owner)"
+  ],
+  "notes": "Passive only: the bot never contacts a target. Active work stays on the student's own lab VMs, which send results to the signed ingest endpoint."
+}
