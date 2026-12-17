@@ -1,0 +1,10 @@
+{
+  "id": "WPT-08",
+  "name": "Burak Özdemir",
+  "github": "Pireburak",
+  "course": "MYO062",
+  "slug": "delil-kasasi",
+  "note": "Delil Kasası — scope-gated evidence vault: R2 storage with SHA-256 integrity re-checks, two-step custody transfers with callback approval, HMAC time-limited reviewer links and a hash-chained D1 access audit log.",
+  "status": "reserved",
+  "date": "2026-12-18"
+}
