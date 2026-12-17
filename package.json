@@ -17,6 +17,7 @@
     "lab/hub/tgcloud"
   ],
   "scripts": {
+    "dev:tgcloud": "node scripts/local-tgcloud/main.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node scripts/test.mjs",
     "setup": "node scripts/setup.mjs",
@@ -32,7 +33,9 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261209.1",
     "@tgcloud/cli": "0.3.0",
+    "croner": "^9.1.0",
     "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
     "typescript": "^7.0.2",
     "wrangler": "^4.173.1"
   }

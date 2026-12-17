@@ -60,3 +60,23 @@ npx tgcloud status
 2. One refused/abuse case on each bot (e.g. non-admin blocked, private URL rejected, rate limit triggered).
 3. Cloudflare dashboard logs or analytics + `tgcloud status`.
 4. **Zero tokens or secrets visible anywhere on screen.**
+
+## Local Telegram test before deployment
+
+If Serverless access is pending, follow the [private bot walkthrough](06-tgcloud.md#bekleme-listesindeyken-yerel-telegram-testi).
+Run `npm run dev:tgcloud -- <slug>` and label the demo as a local run. Stop it with Ctrl+C.
+See the [waitlist evidence rules](../CONTRIBUTING.md#telegram-serverless-bekleme-listesi). Run `npm run check` before submitting.
+
+
+## Two-bot staging pilot
+
+Use two dedicated instructor bots with verified Serverless access and synthetic
+data. Record the slot, reviewed PR commit and result. Reserve one slot per
+project. Keep credentials with the instructor and use a private test chat.
+
+Before assigning students, run two instructor-owned examples with different
+schemas on each bot. Verify the deployed revision, migration, access controls,
+and whether old rows, KV, cache, schedules and queued tasks survive. Verify
+cleanup before assigning the slot again. Keep the slot closed if cleanup cannot
+be verified. Record platform issues on the PR without including credentials or
+chat data. Student sessions use the same checks on an explicitly reviewed commit.

@@ -109,3 +109,22 @@ Bu depo hem açık kaynak topluluk katkılarına hem de İstinye Üniversitesi *
 ### Okuma listesi
 
 Başlamadan önce `knowledge/` rehberlerini okuyun (`knowledge/00-overview.md` – `knowledge/09-pentest-scope.md`).
+
+
+### Telegram Serverless bekleme listesi
+
+BGT207 ve MYO062 için teslim 17 Aralık 2026 saat 23.59. Bekleme listesindeysen
+Workers ve tgcloud kodunu, yeşil CI sonucunu ve 3–5 dakikalık kanıt videosunu aynı
+PR ile teslim et. Workers canlı demosunun yanında tgcloud kodunu
+`npm run dev:tgcloud -- <slug>` ile özel test botunda göster. Başarılı bir akışı
+ve reddedilen bir isteği kaydet. `tgcloud status` yerine bekleme listesi ekran
+görüntüsünü ekle ve kişisel bilgileri kapat. Mini App gibi yerelde desteklenmeyen
+özellikler için kod ve tekrarlanabilir test sonucu yeterlidir.
+
+Bu yol, kabul kapısındaki canlı tgcloud botu ve `tgcloud status` şartının yerine geçer.
+Bekleme listesi tek başına puan kaybına yol açmaz. 20 Workers ve 20 tgcloud
+dağılımı geçerlidir. Serverless erişimi olan öğrenciler canlı dağıtım yolunu
+izler. Staging sırasında bulunan platforma özgü sorunlar için öğrenciye
+bildirimden itibaren 48 saat düzeltme süresi tanınır.
+
+[Kurulum ve yerel test](knowledge/06-tgcloud.md#bekleme-listesindeyken-yerel-telegram-testi)

@@ -21,7 +21,10 @@ workers-lab PR template.
 
 ## Proof video (required for bot submissions)
 
-<!-- Unlisted YouTube or Drive link (3–5 min): both bots working, one refused/abuse case on each, Cloudflare dashboard logs/analytics, and `tgcloud status`. No tokens on screen. -->
+<!-- Unlisted YouTube or Drive link (3–5 min): both bots working, one refused/abuse case on each, Cloudflare dashboard logs/analytics, and `tgcloud status`. No tokens on screen.
+On the Telegram Serverless waitlist? Show `npm run dev:tgcloud -- <slug>` and the waitlist screenshot instead of `tgcloud status`; see CONTRIBUTING.md. -->
+
+- **tgcloud evidence:** <!-- deployed on Serverless / local runner (waitlist) -->
 
 ## Checklist
 

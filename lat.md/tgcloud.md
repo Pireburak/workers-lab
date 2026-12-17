@@ -39,3 +39,11 @@ Telegram allows one webhook per bot, so this half needs a second bot, separate f
 ## Serverless-first & quota rules
 
 Prefer `tgcloud` (`cache.incr`, `schema.js`, `db`, scheduled tasks) for static catalogs, non-secret metadata, and per-user rate limits instead of bridging to Cloudflare Workers or writing to Cloudflare KV. Never store secrets in `tgcloud`. See [[limits#Free Plan Limits#Quota & Serverless-first rules (mandatory)]] and [[limits#Free Plan Limits#Where code should run]].
+
+## Private local runner
+
+`npm run dev:tgcloud -- <slug>` loads the unchanged handlers through Node module hooks in
+`scripts/local-tgcloud/main.mjs`. The local SDK uses owner-only private polling, a SQLite subset,
+persisted tasks and UTC Cron jobs. The runner requires trusted local code and a dedicated test bot.
+It runs the project's `tasks/setup` at start; nobody is admin unless `LOCAL_ADMIN=1`.
+Unit tests still use separate in-memory fakes. See [local setup](../knowledge/06-tgcloud.md).

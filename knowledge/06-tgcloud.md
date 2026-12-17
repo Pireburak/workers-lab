@@ -81,3 +81,39 @@ is the real test.
    `schema.js`, or an endpoint with a Mini App.
 3. The shared safety helpers: `escapeHtml`, the 64-byte button check, `rateLimit`, `requireAdmin`.
 4. Unit tests under `tests/*.test.mjs` passing `npm run check`.
+
+## Bekleme listesindeyken yerel Telegram testi
+
+Node 22.15 veya üstü ile (önerilen: .nvmrc içindeki 26) depo kökünde çalışın. Önce güncel
+sürümü alın: `git fetch upstream && git merge upstream/master`, sonra `npm install --no-package-lock`.
+(`npm ci`, yeni bot klasörü kilit dosyasında olmadığı için hata verir.) Yalnız kendi incelediğiniz kodu çalıştırın.
+Yerel çalıştırıcı Node yetkileriyle çalışır ve dosyalara erişebilir. Başkasının PR'ına token vermeyin.
+
+1. BotFather'dan yalnız deneme için yeni bir bot alın. Workers botunuzu kullanmayın.
+   Aktif webhook varsa çalıştırıcı durur. Aynı botla başka bir polling süreci çalıştırmayın.
+2. `bots/<slug>/tgcloud/.dev.vars.local` dosyasını oluşturun. Git'in yok saydığı bu dosyaya
+   aşağıdaki iki satırı kendi Bot API token'ınız ve sayısal Telegram kullanıcı kimliğinizle yazın.
+   Serverless CLI anahtarı gerekmez. Bu dosyayı ekranda göstermeyin veya paylaşmayın.
+
+   ```dotenv
+   BOT_TOKEN=REPLACE_WITH_TEST_BOT_TOKEN
+   TEST_USER_ID=REPLACE_WITH_NUMERIC_TELEGRAM_USER_ID
+   LOCAL_ADMIN=0
+   ```
+
+   Çalıştırıcı her açılışta projenizin `tasks/setup.js` görevini çalıştırır. `LOCAL_ADMIN=0` iken
+   kimse yönetici değildir, yetkisiz istek reddini böyle gösterin. Yönetici komutlarını göstermek için
+   `LOCAL_ADMIN=1` yapıp yeniden başlatın.
+
+3. Depo kökünde `npm run dev:tgcloud -- <slug>` çalıştırın. Örneğin `_template` için
+   `npm run dev:tgcloud -- _template` kullanın. Özel sohbette /start, /ping, /privacy ve /forget
+   komutlarını deneyin. Silme düğmesine basın. rce-watch için /cves ve yetkisiz /subscribe deneyin.
+   Diğer kullanıcıların güncellemeleri tüketilir ve işlenmez. Ctrl+C ile durdurun.
+4. Kod değişikliğinde yeniden başlatın. Veriler proje, bot ve kullanıcıya göre ayrı
+   `.tgcloud/local-*.sqlite` dosyalarında kalır. Şema değişince otomatik migration yapılmaz.
+   Temiz test için süreç kapalıyken ilgili yerel SQLite dosyasını ayırın. CLI kimlik dosyalarını koruyun.
+
+Mesajlar Telegram üzerinden gider. Handler'lar, SQLite, KV, önbellek ve kuyruk bilgisayarınızda çalışır.
+UTC zamanlamaları yalnız süreç açıkken tetiklenir. Görevler polling sonrasında işlenir.
+SDK kapsamı örneklerle sınırlıdır. Mesaj gönderme, metin ve düğme düzenleme, silme ve callback yanıtı
+desteklenir. Mini App, menü düğmesi, platform kotaları ve bulut migration işlemleri burada doğrulanmaz.

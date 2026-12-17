@@ -1,0 +1,10 @@
+{
+  "id": "WPT-06",
+  "name": "Mehmet Berkle Yavuz",
+  "github": "Berrkle",
+  "course": "MYO062",
+  "slug": "stack-advisory-watch",
+  "note": "MYO062 WPT-06: Scope-gated advisory, PoC and CVE correlation watcher filtered to the engagement's declared stack in D1, relevance ranking and queued triage alerts on Workers and tgcloud.",
+  "status": "reserved",
+  "date": "2026-12-14"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "WRK-08",
+  "name": "Burak Özdemir",
+  "github": "Pireburak",
+  "course": "BGT207",
+  "slug": "gokhan",
+  "note": "Gökhan — WAF-as-Code with traceable honeytoken decoys (/.env, /wp-login.php), fail-closed rule evaluator, rate-limit spike detection, D1 telemetry and daily Telegram scanner digests.",
+  "status": "reserved",
+  "date": "2026-12-13"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "WRK-06",
+  "name": "Mehmet Berkle Yavuz",
+  "github": "Berrkle",
+  "course": "BGT207",
+  "slug": "four-eyes-access",
+  "note": "BGT207 WRK-06: Zero Trust four-eyes access workflow (two distinct admin approvals, time-boxed grants), session alerts with one-tap panic revocation and an immutable D1 audit log on Workers and tgcloud.",
+  "status": "reserved",
+  "date": "2026-12-14"
+}

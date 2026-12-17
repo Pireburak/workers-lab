@@ -1,0 +1,10 @@
+{
+  "id": "WRK-01",
+  "name": "İremnur Yasav",
+  "github": "iremysv",
+  "course": "BGT207",
+  "slug": "firewall-log-alarm",
+  "note": "UFW/pfSense log alarm and escalation bot on Workers and tgcloud.",
+  "status": "reserved",
+  "date": "2026-12-13"
+}

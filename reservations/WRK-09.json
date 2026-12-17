@@ -1,0 +1,9 @@
+{
+  "id": "WRK-09",
+  "github": "GvnTech-cmd",
+  "course": "BGT207",
+  "slug": "firewall-policy-linter",
+  "note": "BGT207 WRK-09: UFW/nftables firewall policy linter (shadowed, conflicting, overly broad rules) and firewall product finder Mini App on Workers and tgcloud.",
+  "status": "reserved",
+  "date": "2026-12-14"
+}
