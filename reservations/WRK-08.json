@@ -5,6 +5,6 @@
   "course": "BGT207",
   "slug": "gokhan",
   "note": "Gökhan — WAF-as-Code with traceable honeytoken decoys (/.env, /wp-login.php), fail-closed rule evaluator, rate-limit spike detection, D1 telemetry and daily Telegram scanner digests.",
-  "status": "reserved",
+  "status": "pr-open",
   "date": "2026-12-13"
 }
