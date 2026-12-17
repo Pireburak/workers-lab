@@ -1,0 +1,8 @@
+// The project config has only two blocks: "static" and "schedules". No Mini App here, so only "schedules".
+{
+  "$schema": "../../../node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Always UTC.
+  "schedules": {
+    "cleanup": { "task": "cleanup", "cron": "15 3 * * *" }
+  }
+}
